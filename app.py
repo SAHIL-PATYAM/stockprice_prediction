@@ -69,6 +69,14 @@ class StockAnalysisApp:
     def setup_api_key(self):
         """Validate Groq API key configuration"""
         self.groq_api_key = os.getenv('GROQ_API_KEY')
+        
+        # Fallback for Streamlit Cloud Secrets
+        if not self.groq_api_key:
+            try:
+                self.groq_api_key = st.secrets["GROQ_API_KEY"]
+            except Exception:
+                pass
+
         if not self.groq_api_key:
             st.sidebar.error("⚠️ Groq API key not found! Please set GROQ_API_KEY in your environment variables.")
             
