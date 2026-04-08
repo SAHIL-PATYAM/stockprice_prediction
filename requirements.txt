@@ -7,3 +7,4 @@ scikit_learn
 streamlit
 ta
 yfinance
+xgboost

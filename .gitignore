@@ -1,0 +1,10 @@
+# Environment variables (keep secrets safe!)
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+env/
+venv/
